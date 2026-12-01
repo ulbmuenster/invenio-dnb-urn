@@ -30,3 +30,9 @@ URN_DNB_FORMAT = "{prefix}-{id}"
 
 XMETADISS_TYPE_DINI_PUBLTYPE = "openaire_type"
 XMETADISS_TYPE_DCTERMS_DCMITYPE = "openaire_type"
+
+XMETADISS_RELATED_ITEM_FIELD = "related_item:related_item"
+"""Custom field with related items (DataCite relatedItem), source of dc:source."""
+
+XMETADISS_EDITOR_ROLES = ["editor"]
+"""Contributor role ids named as editors ("Hrsg.") in dc:source."""

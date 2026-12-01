@@ -10,6 +10,8 @@
 from flask import current_app
 from lxml import etree
 
+from .config import XMETADISS_EDITOR_ROLES, XMETADISS_RELATED_ITEM_FIELD
+from .source import source_statements
 from .utils import get_vocabulary_props
 
 
@@ -229,6 +231,19 @@ def xmetadiss_etree(pid, record):
         nsmap=nsmap,
         attrib={"{http://www.w3.org/2001/XMLSchema-instance}type": "dcterms:IMT"})
     dcterms_medium.text = "application/zip"
+    # Place of first publication, in the order required by the schema
+    for statement in source_statements(
+        source,
+        current_app.config.get(
+            "XMETADISS_RELATED_ITEM_FIELD", XMETADISS_RELATED_ITEM_FIELD
+        ),
+        current_app.config.get("XMETADISS_EDITOR_ROLES", XMETADISS_EDITOR_ROLES),
+    ):
+        dc_source = etree.SubElement(
+            xmetadiss, "{http://purl.org/dc/elements/1.1/}source",
+            nsmap=nsmap,
+            attrib={'{http://www.w3.org/2001/XMLSchema-instance}type': 'ddb:noScheme'})
+        dc_source.text = statement
     if lang is not None:
         language = etree.SubElement(
             xmetadiss, "{http://purl.org/dc/elements/1.1/}language",
