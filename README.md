@@ -109,6 +109,19 @@ RDM_PERSISTENT_IDENTIFIERS = {
 }
 ```
 
+### Secondary publications (`dc:source`)
+
+Related items with the relation `ispublishedin` and a title are written as
+`<dc:source xsi:type="ddb:noScheme">`. They are read from a repeatable custom field shaped like the
+DataCite `relatedItem` property (`relation_type`, `resource_type`, `title`, `publisher`,
+`publicationYear`, `volume`, `issue`, `number`, `edition`, `firstPage`, `lastPage`, `identifier`,
+`scheme`, `contributors`).
+
+```python
+XMETADISS_RELATED_ITEM_FIELD = "related_item:related_item"
+XMETADISS_EDITOR_ROLES = ["editor"]  # contributor roles written as "(Hrsg.)"
+```
+
 In order to fully implement xMetaDissPlus with  all mandatory fields, the metadata definition has to be expanded by custom
 fields. At first add the file thesis_types.yaml to /app_data/vocabularies, then add
 
