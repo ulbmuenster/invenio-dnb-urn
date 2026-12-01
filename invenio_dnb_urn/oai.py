@@ -252,7 +252,7 @@ def xmetadiss_etree(pid, record):
         language = etree.SubElement(
             xmetadiss, "{http://purl.org/dc/elements/1.1/}language",
             nsmap=nsmap,
-            attrib={'{http://www.w3.org/2001/XMLSchema-instance}type': 'ddb:titleISO639-2'})
+            attrib={'{http://www.w3.org/2001/XMLSchema-instance}type': 'dcterms:ISO639-2'})
         language.text = lang
     if 'additional_descriptions' in metadata:
         for additional_description in metadata['additional_descriptions']:
