@@ -7,14 +7,19 @@
 
 """Invenio Serializer to create xepicur serialization for DNB harvesting."""
 
-from .serialize import InvenioSerializerXMetaDissPlus
-from .provider import DnbUrnProvider
-
-__version__ = '0.1.2'
+__version__ = '0.2.0'
 
 __all__ = (
     '__version__',
-    'InvenioSerializerXMetaDissPlus',
     'DnbUrnProvider',
 )
+
+
+def __getattr__(name):
+    """Load the URN provider on demand, it has further dependencies."""
+    if name == 'DnbUrnProvider':
+        from .provider import DnbUrnProvider
+
+        return DnbUrnProvider
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
