@@ -29,6 +29,10 @@ def xmetadiss_etree(pid, record):
         "cc": "http://www.d-nb.de/standards/cc/",
         "xsi": "http://www.w3.org/2001/XMLSchema-instance",
         "thesis": "http://www.ndltd.org/standards/metadata/etdms/1.0/",
+        # used in xsi:type values, which need the prefix to be declared
+        "dini": "http://www.d-nb.de/standards/xmetadissplus/type/",
+        "urn": "http://www.d-nb.de/standards/urn/",
+        "dcmitype": "http://purl.org/dc/dcmitype/",
     }
 
     attribs = {
@@ -196,7 +200,7 @@ def xmetadiss_etree(pid, record):
     date_issued.text = mdate_issued
     dini_mapping = current_app.config.get("XMETADISS_TYPE_DINI_PUBLTYPE")
     dcterms_mapping = current_app.config.get("XMETADISS_TYPE_DCTERMS_DCMITYPE")
-    xmetadiss = add_dctype(xmetadiss, nsmap, metadata, dini_mapping, 'dini:publType')
+    xmetadiss = add_dctype(xmetadiss, nsmap, metadata, dini_mapping, 'dini:PublType')
     xmetadiss = add_dctype(xmetadiss, nsmap, metadata, dcterms_mapping, 'dcterms:DCMIType')
 
     pids = record['_source']['pids']
