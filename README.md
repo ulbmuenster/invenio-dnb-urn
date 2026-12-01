@@ -47,8 +47,8 @@ OAISERVER_METADATA_FORMATS = {
 }
 
 URN_DNB_ID_PREFIX = "urn:nbn:de:hbz:6"
-XMETADISS_TYPE_DINI_PUBLTYPE = "openaire_type"
-XMETADISS_TYPE_DCTERMS_DCMITYPE = "openaire_type"
+# dc:type follows the vocabulary props "eurepo" and "datacite_general";
+# XMETADISS_DINI_TYPE_OVERRIDES sets the DINI type of single resource types
 
 #
 # Persistent identifiers configuration

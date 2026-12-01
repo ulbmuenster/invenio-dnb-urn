@@ -28,8 +28,15 @@ URN_DNB_TEST_MODE = True
 URN_DNB_FORMAT = "{prefix}-{id}"
 """A string used for formatting the URN."""
 
-XMETADISS_TYPE_DINI_PUBLTYPE = "openaire_type"
-XMETADISS_TYPE_DCTERMS_DCMITYPE = "openaire_type"
+XMETADISS_DINI_TYPE_OVERRIDES = {
+    "publication-journal": "Periodical",
+    "publication-manuscript": "Manuscript",
+    "publication-musicalnotation": "MusicalNotation",
+    "publication-studythesis": "StudyThesis",
+    "cartographicmaterial": "CartographicMaterial",
+    "lesson": "CourseMaterial",
+}
+"""DINI publication types of resource type ids, ahead of the vocabulary props."""
 
 XMETADISS_RELATED_ITEM_FIELD = "related_item:related_item"
 """Custom field with related items (DataCite relatedItem), source of dc:source."""

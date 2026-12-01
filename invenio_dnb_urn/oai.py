@@ -10,8 +10,10 @@
 from flask import current_app
 from lxml import etree
 
-from .config import XMETADISS_EDITOR_ROLES, XMETADISS_RELATED_ITEM_FIELD
+from .config import (XMETADISS_DINI_TYPE_OVERRIDES, XMETADISS_EDITOR_ROLES,
+                     XMETADISS_RELATED_ITEM_FIELD)
 from .source import source_statements
+from .types import dcmi_type, dini_publication_type
 from .utils import get_vocabulary_props
 
 
@@ -198,10 +200,7 @@ def xmetadiss_etree(pid, record):
     date_issued = etree.SubElement(xmetadiss, "{http://purl.org/dc/terms/}issued", nsmap=nsmap,
                                    attrib={"{http://www.w3.org/2001/XMLSchema-instance}type": "dcterms:W3CDTF"})
     date_issued.text = mdate_issued
-    dini_mapping = current_app.config.get("XMETADISS_TYPE_DINI_PUBLTYPE")
-    dcterms_mapping = current_app.config.get("XMETADISS_TYPE_DCTERMS_DCMITYPE")
-    xmetadiss = add_dctype(xmetadiss, nsmap, metadata, dini_mapping, 'dini:PublType')
-    xmetadiss = add_dctype(xmetadiss, nsmap, metadata, dcterms_mapping, 'dcterms:DCMIType')
+    add_dctypes(xmetadiss, nsmap, metadata)
 
     pids = record['_source']['pids']
     urn = None
@@ -395,19 +394,23 @@ def xmetadiss_etree(pid, record):
     return xmetadiss
 
 
-def add_dctype(parent, nsmap, metadata, mapping, type):
-    print(mapping)
+def add_dctypes(parent, nsmap, metadata):
+    """Add the DINI publication type and the DCMI type of the resource type."""
+    resource_type = metadata["resource_type"]["id"]
     props = get_vocabulary_props(
         "resourcetypes",
-        [
-            "props." + mapping,
-        ],
-        metadata["resource_type"]["id"],
+        ["props.eurepo", "props.datacite_general"],
+        resource_type,
     )
-    dctype = etree.SubElement(
-        parent, "{http://purl.org/dc/elements/1.1/}type",
-        nsmap=nsmap,
-        attrib={'{http://www.w3.org/2001/XMLSchema-instance}type': type})
-    mapped_type = props.get(mapping)
-    dctype.text = mapped_type
-    return parent
+    overrides = current_app.config.get(
+        "XMETADISS_DINI_TYPE_OVERRIDES", XMETADISS_DINI_TYPE_OVERRIDES
+    )
+    for scheme, value in (
+        ("dini:PublType", dini_publication_type(resource_type, props, overrides)),
+        ("dcterms:DCMIType", dcmi_type(props)),
+    ):
+        dctype = etree.SubElement(
+            parent, "{http://purl.org/dc/elements/1.1/}type",
+            nsmap=nsmap,
+            attrib={'{http://www.w3.org/2001/XMLSchema-instance}type': scheme})
+        dctype.text = value
