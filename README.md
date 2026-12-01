@@ -16,6 +16,9 @@ DNB REST-APIs to directly mint new and changed URN's.
 
 ## Configuration
 
+The module needs no application extension. The xMetaDissPlus format alone only needs the entry in
+`OAISERVER_METADATA_FORMATS` below. The URN provider needs the extra `invenio-dnb-urn[provider]`.
+
 Add the following to invenio.cfg:
 
 ```python
